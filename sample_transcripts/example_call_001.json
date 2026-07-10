@@ -1,0 +1,20 @@
+{
+  "call_id": "C-2026-000123",
+  "call_date": "2026-07-08",
+  "coverage_area": "cybersecurity",
+  "scheduled_topic": "Endpoint detection vendor bake-off",
+  "client_industry": "Financial Services",
+  "turns": [
+    {"speaker": "Analyst 1", "text": "Thanks for hopping on. Can you walk me through your EDR rollout this year?"},
+    {"speaker": "Client 1", "text": "mm-hmm"},
+    {"speaker": "Client 1", "text": "Sure. We've been running Cloud Code alongside CrowdStrike Falcon on the endpoint side."},
+    {"speaker": "Analyst 1", "text": "yeah"},
+    {"speaker": "Analyst 1", "text": "Got it. When you say Cloud Code, do you mean the AI coding assistant, or something else?"},
+    {"speaker": "Client 1", "text": "Right, sorry, I mean Claude Code -- our devs use it for pairing on the detection rule scripts. It's been mostly fine so far, though pricing was the main sticking point in the renewal talks."},
+    {"speaker": "Analyst 1", "text": "okay"},
+    {"speaker": "Client 1", "text": "CrowdStrike itself has been rock solid for actual threat detection. Support has been a bit slow lately though, tickets take days."},
+    {"speaker": "Client 1", "text": "Oh, and by the way, I used to work at Cisco years ago, totally different world back then."},
+    {"speaker": "Analyst 1", "text": "Interesting. Anything on the roadmap side for either vendor?"},
+    {"speaker": "Client 1", "text": "CrowdStrike mentioned expanding their cloud workload protection module next quarter, we're excited about that."}
+  ]
+}

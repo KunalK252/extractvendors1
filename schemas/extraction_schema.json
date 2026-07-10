@@ -1,0 +1,128 @@
+{
+  "name": "call_entity_extraction",
+  "description": "Vendors/products discussed in a single analyst-client call transcript, with context-grounded ASR correction, relevance, evidence quotes, and sentiment.",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "entities": {
+        "type": "array",
+        "description": "One entry per distinct vendor or product substantively or incidentally discussed. Do NOT include generic categories (e.g. 'CRM') or infer entities that were never named.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "surface_form": {
+              "type": "string",
+              "description": "The name exactly as it appears/sounds in the transcript, verbatim, including any ASR mangling. Never corrected here."
+            },
+            "corrected_name": {
+              "type": "string",
+              "description": "The name after any context-grounded ASR correction. Equal to surface_form if no correction applies."
+            },
+            "correction_confidence": {
+              "type": "string",
+              "enum": ["none", "low", "medium", "high"],
+              "description": "Confidence that corrected_name differs meaningfully and correctly from surface_form. 'none' if no correction was made."
+            },
+            "correction_rationale": {
+              "type": "string",
+              "description": "Why a correction was or was not made, grounded in surrounding conversation context. Never 'the name seemed unfamiliar' as sole justification."
+            },
+            "entity_type": {
+              "type": "string",
+              "enum": ["vendor", "product"]
+            },
+            "parent_vendor": {
+              "type": ["string", "null"],
+              "description": "The vendor that makes/owns this product, if entity_type is product and the parent is known/named. Null otherwise."
+            },
+            "relevance": {
+              "type": "string",
+              "enum": ["core", "supporting", "incidental"],
+              "description": "core = central to the discussion; supporting = discussed with real substance but not a main topic; incidental = biographical aside, meeting-logistics complaint, or idiom."
+            },
+            "relevance_rationale": {
+              "type": "string",
+              "description": "Brief justification for the relevance label."
+            },
+            "mentions": {
+              "type": "array",
+              "description": "1 to 3 verbatim quotes (<=40 words each) supporting this entity's extraction, each tagged with the speaking label.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string",
+                    "description": "Verbatim substring of the transcript, never paraphrased."
+                  },
+                  "speaker": {
+                    "type": "string",
+                    "description": "Speaker label exactly as it appears in the transcript (e.g. ANALYST_1, CLIENT_2)."
+                  }
+                },
+                "required": ["quote", "speaker"],
+                "additionalProperties": false
+              }
+            },
+            "sentiment_overall": {
+              "type": "string",
+              "enum": ["positive", "negative", "mixed", "neutral"]
+            },
+            "sentiment_aspects": {
+              "type": "array",
+              "description": "Aspect-level sentiment, each grounded in a verbatim quote. Empty array if no aspect-specific commentary was made.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "aspect": {
+                    "type": "string",
+                    "enum": [
+                      "Evaluation & Contracting",
+                      "Integration & Deployment",
+                      "Service & Support",
+                      "Product Capabilities",
+                      "Pricing",
+                      "Roadmap",
+                      "Others"
+                    ]
+                  },
+                  "polarity": {
+                    "type": "string",
+                    "enum": ["positive", "negative", "mixed"]
+                  },
+                  "quote": {
+                    "type": "string",
+                    "description": "Verbatim substring of the transcript supporting this aspect/polarity pair."
+                  }
+                },
+                "required": ["aspect", "polarity", "quote"],
+                "additionalProperties": false
+              }
+            },
+            "context_summary": {
+              "type": "string",
+              "description": "1-2 sentence neutral summary of what was said about this entity."
+            }
+          },
+          "required": [
+            "surface_form",
+            "corrected_name",
+            "correction_confidence",
+            "correction_rationale",
+            "entity_type",
+            "parent_vendor",
+            "relevance",
+            "relevance_rationale",
+            "mentions",
+            "sentiment_overall",
+            "sentiment_aspects",
+            "context_summary"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["entities"],
+    "additionalProperties": false
+  }
+}
