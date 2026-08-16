@@ -8,3 +8,6 @@ venv/
 data/*.db
 .streamlit/secrets.toml
 .DS_Store
+
+# Local demo screenshots
+screenshot_*.png

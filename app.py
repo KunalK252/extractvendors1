@@ -14,7 +14,7 @@ If the ledger is empty, seed it first with:
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -86,7 +86,17 @@ ledger.init_db()
 # Sidebar — filters + demo controls
 # ---------------------------------------------------------------------------
 def _as_of() -> datetime:
-    # Demo "today" so week-old trajectory badges are visible against seeded dates.
+    """Reference "now" for trajectory-age checks.
+
+    In the demo the seeded detection date is the same day the batch ran, so real
+    wall-clock "now" would leave every item < 1 week old (badges never show). We
+    advance the reference clock to just past the latest recorded trajectory run so
+    the 🟢 Sustained / 🔴 Faded badges surface. In production, return
+    ``datetime.utcnow()`` here instead.
+    """
+    latest = ledger.latest_run_date()
+    if latest is not None:
+        return latest + timedelta(days=1)
     return datetime.utcnow()
 
 

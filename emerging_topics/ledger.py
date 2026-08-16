@@ -213,6 +213,18 @@ def get_roles(db_path: Optional[str] = None) -> List[str]:
     return [r["Role"] for r in rows]
 
 
+def latest_run_date(db_path: Optional[str] = None) -> Optional[datetime]:
+    """Most recent trajectory run date recorded, or None if there is no data."""
+    with _connect(db_path) as conn:
+        row = conn.execute("SELECT MAX(Run_Date) AS d FROM trajectory").fetchone()
+    if row is None or row["d"] is None:
+        return None
+    try:
+        return datetime.fromisoformat(row["d"])
+    except Exception:
+        return None
+
+
 # ---------------------------------------------------------------------------
 # check_trajectory() — did an older Unreviewed signal Sustain or Fade?
 # ---------------------------------------------------------------------------
