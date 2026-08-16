@@ -1,0 +1,19 @@
+# --- Core (required for the lite pipeline + Streamlit dashboard) ---
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.3
+streamlit>=1.30
+plotly>=5.18
+
+# --- LLM synthesis (optional; Step 3 live path) ---
+# Requires ANTHROPIC_API_KEY. The pipeline falls back to a deterministic
+# offline brief when this / the key is absent.
+anthropic>=0.39
+
+# --- Strict BERTopic path (optional; heavy, downloads model weights) ---
+# Install these to run `python -m emerging_topics.pipeline --bertopic`.
+# bertopic>=0.16
+# sentence-transformers>=3.0
+# umap-learn>=0.5
+# hdbscan>=0.8
+# torch>=2.2

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+# Local ledger DB (regenerate with the pipeline)
+data/*.db
+.streamlit/secrets.toml
+.DS_Store
